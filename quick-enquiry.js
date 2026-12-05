@@ -60,7 +60,7 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(Object.assign({}, d, {
           access_key: KEY,
-          subject: 'New event enquiry — ' + d.name + ' — ' + (d['event-date'] || 'date TBC'),
+          subject: d.kind === 'business' ? 'New business enquiry — ' + d.name + ' — ' + (d.business || '') : 'New event enquiry — ' + d.name + ' — ' + (d['event-date'] || 'date TBC'),
           from_name: '360 Media Group website',
           botcheck: ''
         }))
